@@ -5,7 +5,7 @@ Um único arquivo, `assistente-fiscal.html`. Basta abri-lo no navegador (Chrome 
 ## Como usar
 
 1. Abra `assistente-fiscal.html`. Cada auditoria é um **processo**; use “＋ Novo processo” para começar outro.
-2. No topo, responda as três condições: **Empresa baixada?**, **Matriz em outra UF?** e **Anexo V (fator R)?**. Enquanto a situação cadastral não for verificada, a faixa vermelha fica piscando.
+2. No topo, responda as três condições: **Empresa baixada?**, **Matriz em outra UF?** e **Fator R?** (todo Anexo V é fator R, mas nem todo fator R é Anexo V). Enquanto uma delas não for respondida, a faixa vermelha fica piscando.
 3. Siga as etapas. A etapa amarela é a próxima pendente; você pode marcar fora de ordem, e a página avisa se ficou algo para trás.
 4. Preencha os **dados do processo** (CNPJ, OS, TIAF…) uma só vez: eles aparecem nas etapas em que são usados, com botão de copiar. Os textos em azul dentro dos passos também copiam ao clicar.
 5. Use as observações de cada etapa; marque “Lembrete” para a nota ficar em destaque até ser resolvida.
@@ -25,7 +25,7 @@ Um único arquivo, `assistente-fiscal.html`. Basta abri-lo no navegador (Chrome 
 ## Sócios, e-mails prontos e marcação em lote
 
 - **Sócios:** na etapa 4 (e na lateral) dá para incluir quantos sócios houver, cada um com nome e CPF e botões de copiar. Na etapa 7, o passo “Preencher apenas CPF” mostra um botão de copiar por sócio.
-- **E-mails prontos:** a etapa 6 traz o texto do e-mail do TIAF pronto; é só clicar em “Copiar e-mail”. O texto é editável e vale para todos os processos. As etapas 9A (intimação) e 14 (AINF) também trazem um e-mail pronto, no mesmo estilo, para você revisar e ajustar. Dentro do texto, `$nome`, `$cnpj`, `$os`… são trocados pelos dados do processo na hora de copiar.
+- **E-mails prontos:** a etapa 6 traz o texto do e-mail do TIAF pronto; é só clicar em “Copiar e-mail”. O texto é editável e vale para todos os processos. As etapas 9A (intimação, quando o fator R só aparece na apuração) e 14 (AINF) também trazem um e-mail pronto, no mesmo estilo, para você revisar e ajustar. Dentro do texto, `$nome`, `$cnpj`, `$os`… são trocados pelos dados do processo na hora de copiar.
 - **Texto do TCAF (etapa 12):** o texto do Termo de Conclusão já vem preenchido com a data e o nº da notificação, o nº da ação fiscal e o que a apuração encontrou (DBC, SIR ou os dois, escolhido na etapa 9). A prévia mostra em vermelho o que ainda falta preencher; “Copiar texto” copia pronto para colar no GFT.
 - **Marcar em lote:** cada etapa tem “Marcar todos os passos desta etapa” e “Desmarcar todos”; no topo, “Marcar tudo”. Em lote, ficam de fora as conferências (em amarelo), os passos que liberam esperas, as etapas travadas e a etapa 13 enquanto a situação da empresa não for verificada.
 
@@ -43,7 +43,7 @@ Um único arquivo, `assistente-fiscal.html`. Basta abri-lo no navegador (Chrome 
 |---|---|
 | Vermelho | Alerta ou pendência obrigatória |
 | Roxo | Empresa baixada |
-| Laranja | Prazo/espera (outra UF, intimação do Anexo V, prazo da fiscalização perto) |
+| Laranja | Prazo/espera (outra UF, folha de pagamento do fator R, prazo da fiscalização perto) |
 | Amarelo | Próxima etapa, conferências e lembretes |
 | Verde | Concluído |
 | Azul | Dados e botões de copiar |
@@ -55,7 +55,10 @@ Um único arquivo, `assistente-fiscal.html`. Basta abri-lo no navegador (Chrome 
 - Os dois prazos também aparecem no aviso de outros processos quando estão perto.
 
 - **Matriz em outra UF = Sim:** aparece a etapa 7A (10 dias corridos a partir do registro da ação fiscal no Simples Nacional). As etapas seguintes ficam travadas até o fim do prazo.
-- **Anexo V = Sim:** entram as etapas 9A e 9B (termo de intimação de 10 dias corridos contados da leitura do e-mail; só depois a apuração termina). A trava se desfaz ao marcar “Folha de pagamento recebida” ou quando o prazo vence.
+- **Fator R:** há duas respostas de “Sim”.
+  - **Sim, pedir no TIAF** (identificado no início): a folha de pagamento é pedida no próprio TIAF (etapa 6), sem documento separado. Na etapa 9A, os 10 dias corridos contam da ciência do TIAF.
+  - **Sim, visto só na apuração** (o contribuinte informou errado): a etapa 9A traz o Termo de Intimação separado, e os 10 dias contam da leitura do e-mail da intimação.
+  - Nos dois casos, terminar a apuração (9B) e as etapas seguintes ficam travadas até a folha chegar (“Folha de pagamento recebida”) ou o prazo vencer.
 - Em ambos os casos há o botão “Liberar mesmo assim”, que pede confirmação.
 
 ## Editar o roteiro
